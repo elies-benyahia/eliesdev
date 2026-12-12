@@ -1,0 +1,299 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elies.dev — Portfolio de développeur web en formation DWWM</title>
+<meta name="description" content="Portfolio d'Elies B., développeur web en formation DWWM en Île-de-France : projets HTML, CSS, JavaScript, PHP et WordPress.">
+<meta name="author" content="Elies B.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#05091a">
+<link rel="canonical" href="https://eliesdev.fr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elies.dev">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="Elies.dev — Portfolio de développeur web en formation DWWM">
+<meta property="og:description" content="Projets HTML, CSS, JavaScript, PHP et WordPress réalisés pendant ma formation DWWM en Île-de-France.">
+<meta property="og:url" content="https://eliesdev.fr/">
+<meta property="og:image" content="https://eliesdev.fr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Elies.dev — Développeur web en formation, Île-de-France">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/img/logo.webp" as="image" type="image/webp">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('eb_theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index">
+<a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
+<header class="hdr">
+  <a class="logo" href="index.html" aria-label="Elies.dev — Accueil"><img class="logo-img" src="assets/img/logo.webp" alt="" width="57" height="52"><span class="dot" aria-hidden="true"></span></a>
+  <nav aria-label="Navigation principale">
+    <a href="index.html" class="active" aria-current="page" data-i18n="nav_home">Accueil</a>
+    <a href="skills.html" data-i18n="nav_skills">Compétences</a>
+    <a href="projects.html" data-i18n="nav_projects">Projets</a>
+  </nav>
+  <div class="hdr-r">
+    <a class="ico" href="https://github.com/elies-benyahia" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M8 .198a8 8 0 00-2.53 15.59c.4.074.55-.174.55-.386 0-.19-.007-.693-.01-1.36-2.01.437-2.43-.97-2.43-.97-.364-.925-.89-1.172-.89-1.172-.727-.497.055-.487.055-.487.803.057 1.225.825 1.225.825.714 1.223 1.873.87 2.33.665.073-.517.28-.87.507-1.07-1.602-.183-3.287-.801-3.287-3.566 0-.788.282-1.433.744-1.937-.075-.183-.323-.922.07-1.922 0 0 .606-.194 1.986.737A6.9 6.9 0 018 4.847c.614.003 1.233.083 1.81.244 1.38-.931 1.985-.737 1.985-.737.394 1 .147 1.74.072 1.923.463.504.744 1.15.744 1.937 0 2.776-1.688 3.38-3.295 3.56.287.247.543.735.543 1.48 0 1.069-.01 1.932-.01 2.195 0 .214.146.463.555.385A8 8 0 008 .198z" fill="currentColor"/></svg>
+    </a>
+    <div class="ctrl-group">
+      <button type="button" class="ctrl-btn on" id="langFR" lang="fr" aria-pressed="true" aria-label="Français" onclick="setLang('fr')">FR</button>
+      <button type="button" class="ctrl-btn" id="langEN" lang="en" aria-pressed="false" aria-label="English" onclick="setLang('en')">EN</button>
+      <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Passer au thème clair">
+        <svg id="iconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg id="iconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </div>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Navigation mobile">
+  <a href="index.html" data-i18n="nav_home">Accueil</a>
+  <a href="skills.html" data-i18n="nav_skills">Compétences</a>
+  <a href="projects.html" data-i18n="nav_projects">Projets</a>
+</div>
+
+<main id="contenu" tabindex="-1">
+<section class="hero-section" style="padding-top:62px">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-2col">
+      <div class="hero-left">
+        <p class="lbl" data-i18n="hero_lbl">Développeur web en formation DWWM · Île-de-France</p>
+        <h1 data-i18n-html="hero_h1">Je construis des<br>interfaces web<br><em>propres et solides.</em></h1>
+        <p class="hero-desc" data-i18n="hero_desc">Je conçois des projets web pendant ma formation DWWM avec une attention particulière au design, à l'accessibilité et à la qualité du code. L'objectif : montrer des bases sérieuses et une progression concrète sur des projets réels.</p>
+        <div class="hero-actions">
+          <a class="btn-p" href="projects.html" data-i18n="hero_btn_p">Voir mes projets</a>
+          <a class="btn-s" href="skills.html" data-i18n="hero_btn_s">Voir mes compétences →</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="pc-wrap" id="pcCard">
+          <div class="pc-behind"></div>
+          <div class="pc-shell" id="pcShell">
+            <div class="pc-card">
+              <div class="pc-inside">
+                <div class="pc-shine"></div>
+                <div class="pc-glare"></div>
+                <div class="pc-details-layer">
+                  <div class="pc-name">Elies B.</div>
+                  <div class="pc-title" data-i18n="pc_title">Développeur Web</div>
+                </div>
+              </div>
+              <div class="pc-bar">
+                <div class="pc-bar-left">
+                  <img class="pc-avatar" src="assets/img/logo.webp" alt="" width="34" height="34">
+                  <div class="pc-bar-text">
+                    <span class="pc-handle">@elies.dev</span>
+                    <span class="pc-status"><span class="pc-status-dot" aria-hidden="true"></span><span data-i18n="pc_status">Disponible</span></span>
+                  </div>
+                </div>
+                <a class="pc-btn" href="projects.html" data-i18n="pc_btn">Mes projets</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">8</div><div class="stat-l" data-i18n="stat1">Projets de formation</div></div>
+      <div><div class="stat-n">5</div><div class="stat-l" data-i18n="stat2">Technologies principales</div></div>
+      <div><div class="stat-n">1</div><div class="stat-l" data-i18n="stat3">Portfolio en évolution</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-skills">
+  <div class="ctr">
+    <h2 class="sec-lbl" id="t-skills" data-i18n="sec_skills">Ce que je maîtrise</h2>
+    <div class="svc-grid">
+      <div class="svc"><div class="svc-n">01</div><h3 class="svc-title" data-i18n="svc1_title">Intégration frontend</h3><p class="svc-desc" data-i18n="svc1_desc">Maquettes transformées en pages responsives, avec une attention à la hiérarchie visuelle, à la lisibilité et aux composants réutilisables.</p><div class="svc-tags"><span class="svc-tag">HTML/CSS</span><span class="svc-tag">Responsive</span><span class="svc-tag" data-i18n="tag_a11y">Accessibilité</span></div></div>
+      <div class="svc"><div class="svc-n">02</div><h3 class="svc-title" data-i18n="svc2_title">Logique JavaScript</h3><p class="svc-desc" data-i18n="svc2_desc">Interactions, gestion du DOM, formulaires et mini-applications. Je construis des comportements clairs et faciles à maintenir.</p><div class="svc-tags"><span class="svc-tag">JavaScript</span><span class="svc-tag">DOM</span><span class="svc-tag">API</span></div></div>
+      <div class="svc"><div class="svc-n">03</div><h3 class="svc-title" data-i18n="svc3_title">Back-end PHP / MySQL</h3><p class="svc-desc" data-i18n="svc3_desc">Formulaires, sessions, authentification et requêtes SQL. Je travaille les bases du back-end avec une logique propre et structurée.</p><div class="svc-tags"><span class="svc-tag">PHP</span><span class="svc-tag">MySQL</span><span class="svc-tag">PDO</span></div></div>
+      <div class="svc"><div class="svc-n">04</div><h3 class="svc-title" data-i18n="svc4_title">WordPress &amp; Git</h3><p class="svc-desc" data-i18n="svc4_desc">Création de contenus, thèmes personnalisés et suivi du code avec Git/GitHub pour garder un projet clair et versionné.</p><div class="svc-tags"><span class="svc-tag">WordPress</span><span class="svc-tag">Git</span><span class="svc-tag">GitHub</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-path">
+  <div class="ctr">
+    <h2 class="sec-lbl" id="t-path" data-i18n="sec_path">Mon parcours</h2>
+    <div class="proc-grid">
+      <div class="proc-item">
+        <div class="proc-n">01</div>
+        <div>
+          <h3 class="proc-title" data-i18n="proc1_title">Formation DWWM</h3>
+          <p class="proc-desc" data-i18n="proc1_desc">Je développe mes compétences sur les fondamentaux du métier de développeur web et je les applique sur des projets concrets.</p>
+        </div>
+      </div>
+      <div class="proc-item">
+        <div class="proc-n">02</div>
+        <div>
+          <h3 class="proc-title" data-i18n="proc2_title">Projets concrets</h3>
+          <p class="proc-desc" data-i18n="proc2_desc">Je mets en pratique HTML, CSS, JavaScript, PHP, MySQL et WordPress sur des exercices et réalisations visibles dans le portfolio.</p>
+        </div>
+      </div>
+      <div class="proc-item">
+        <div class="proc-n">03</div>
+        <div>
+          <h3 class="proc-title" data-i18n="proc3_title">Montée en niveau</h3>
+          <p class="proc-desc" data-i18n="proc3_desc">Le portfolio évolue au fil de la formation pour montrer une progression lisible, des bases solides et une meilleure maîtrise du design et du code.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-recent">
+  <div class="ctr">
+    <div class="proj-head">
+      <h2 class="sec-lbl" id="t-recent" style="margin-bottom:0" data-i18n="sec_recent">Projets récents</h2>
+      <a href="projects.html"><span data-i18n="all_projects">Tous les projets</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="home-proj-grid">
+
+      <a class="home-proj-card" href="projects.html">
+        <div class="home-proj-img">
+          <img src="assets/img/eldenring.webp" alt="" width="1200" height="736" loading="lazy" decoding="async">
+          <div class="home-proj-overlay" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        </div>
+        <div class="home-proj-body">
+          <div class="home-proj-meta"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+          <h3 class="home-proj-name" data-i18n="proj1_name">Fan site Elden Ring</h3>
+        </div>
+      </a>
+
+      <a class="home-proj-card" href="projects.html">
+        <div class="home-proj-img">
+          <img src="assets/img/memory.webp" alt="" width="1200" height="563" loading="lazy" decoding="async">
+          <div class="home-proj-overlay" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        </div>
+        <div class="home-proj-body">
+          <div class="home-proj-meta"><span class="chip">PHP</span><span class="chip">JavaScript</span><span class="chip">CSS</span></div>
+          <h3 class="home-proj-name" data-i18n="proj2_name">Jeu Memory</h3>
+        </div>
+      </a>
+
+      <a class="home-proj-card" href="projects.html">
+        <div class="home-proj-img">
+          <img src="assets/img/oclock.webp" alt="" width="1200" height="798" loading="lazy" decoding="async">
+          <div class="home-proj-overlay" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        </div>
+        <div class="home-proj-body">
+          <div class="home-proj-meta"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+          <h3 class="home-proj-name" data-i18n="proj3_name">Oclock</h3>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="ctr">
+    <div class="cta-inner">
+      <div>
+        <h2 data-i18n-html="cta_h2">Portfolio en construction, <em>base solide</em>.</h2>
+        <div class="avail"><span class="avail-dot" aria-hidden="true"></span><span data-i18n="avail_txt">En formation DWWM, portfolio mis à jour régulièrement</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.9rem">
+        <a class="btn-p" href="projects.html" data-i18n="cta_btn_p">Voir les projets →</a>
+        <a class="btn-s" href="https://github.com/elies-benyahia" target="_blank" rel="noopener noreferrer" data-i18n="cta_btn_s">Voir mon GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p data-i18n="footer_txt">© 2026 Elies B. · Portfolio DWWM · Île-de-France</p>
+  <div class="f-links">
+    <a href="https://github.com/elies-benyahia" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+<script>
+// ProfileCard tilt engine
+(function(){
+  const wrap = document.getElementById('pcCard');
+  const shell = document.getElementById('pcShell');
+  if(!wrap||!shell) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp=(v,a=0,b=100)=>Math.min(Math.max(v,a),b);
+  const rnd=v=>parseFloat(v.toFixed(3));
+  const adj=(v,f0,f1,t0,t1)=>rnd(t0+(t1-t0)*(v-f0)/(f1-f0));
+  let cx=0,cy=0,tx=0,ty=0,running=false,lastTs=0,initUntil=0;
+  const TAU=.14;
+  function setVars(x,y){
+    const w=shell.clientWidth||1,h=shell.clientHeight||1;
+    const px=clamp(100/w*x),py=clamp(100/h*y);
+    const bx=adj(px,0,100,35,65),by=adj(py,0,100,35,65);
+    const dist=clamp(Math.hypot(py-50,px-50)/50,0,1);
+    wrap.style.setProperty('--pointer-x',px+'%');
+    wrap.style.setProperty('--pointer-y',py+'%');
+    wrap.style.setProperty('--background-x',bx+'%');
+    wrap.style.setProperty('--background-y',by+'%');
+    wrap.style.setProperty('--pointer-from-center',dist);
+    wrap.style.setProperty('--pointer-from-top',rnd(py/100));
+    wrap.style.setProperty('--pointer-from-left',rnd(px/100));
+    wrap.style.setProperty('--rotate-x',rnd(-((px-50)/6))+'deg');
+    wrap.style.setProperty('--rotate-y',rnd((py-50)/5)+'deg');
+    wrap.style.setProperty('--card-opacity',1);
+  }
+  function step(ts){
+    if(!running) return;
+    if(!lastTs) lastTs=ts;
+    const dt=(ts-lastTs)/1000; lastTs=ts;
+    const tau=ts<initUntil?.55:TAU;
+    const k=1-Math.exp(-dt/tau);
+    cx+=(tx-cx)*k; cy+=(ty-cy)*k;
+    setVars(cx,cy);
+    if(Math.abs(tx-cx)>.05||Math.abs(ty-cy)>.05) requestAnimationFrame(step);
+    else running=false;
+  }
+  function start(){if(running) return; running=true; lastTs=0; requestAnimationFrame(step);}
+  function setTarget(x,y){tx=x;ty=y;start();}
+  // Centre the card first so it never starts tilted
+  cx=tx=shell.clientWidth/2; cy=ty=shell.clientHeight/2;
+  setVars(cx,cy);
+  if(reduced) return;
+  let et=null;
+  shell.addEventListener('pointerenter',e=>{
+    if(e.pointerType!=='mouse') return;
+    shell.classList.add('pc-active','pc-entering');
+    if(et) clearTimeout(et);
+    et=setTimeout(()=>shell.classList.remove('pc-entering'),180);
+    const r=shell.getBoundingClientRect();
+    setTarget(e.clientX-r.left,e.clientY-r.top);
+  });
+  shell.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse') return;
+    const r=shell.getBoundingClientRect();
+    setTarget(e.clientX-r.left,e.clientY-r.top);
+  });
+  shell.addEventListener('pointerleave',()=>{
+    setTarget(shell.clientWidth/2,shell.clientHeight/2);
+    (function chk(){
+      if(Math.hypot(tx-cx,ty-cy)<.6) shell.classList.remove('pc-active');
+      else requestAnimationFrame(chk);
+    })();
+  });
+  // intro sweep
+  cx=shell.clientWidth-50; cy=50;
+  setVars(cx,cy);
+  initUntil=performance.now()+1400;
+  setTarget(shell.clientWidth/2,shell.clientHeight/2);
+})();
+</script>
+</body>
+</html>
