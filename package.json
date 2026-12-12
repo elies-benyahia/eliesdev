@@ -1,0 +1,9 @@
+{
+  "name": "eliesdev",
+  "private": true,
+  "description": "Portfolio Elies.dev",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
