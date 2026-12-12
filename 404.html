@@ -1,29 +1,36 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Page introuvable — Elies.dev</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable | Elies.dev</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#05091a">
+<meta name="theme-color" content="#060B1A">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('eb_theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
-<link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+:root{color-scheme:light;--page:#EEF1F8;--panel:#060B1A;--pink:#E9EDFA;--psoft:#97A1C4;--grad:linear-gradient(90deg,#16C8FF,#2F6BFF);--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;background:var(--page);font:17px/1.6 "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{flex:1;display:flex;align-items:center;justify-content:center;margin:12px;padding:clamp(40px,8vw,96px) max(5vw,18px);border-radius:28px;background:radial-gradient(120% 80% at 50% 0%,#0E1838 0%,var(--panel) 55%);color:var(--pink);text-align:center}
+.eyebrow{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.06em;padding:9px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:#B9C3E2;background:rgba(255,255,255,.03)}
+h1{margin:22px 0 14px;font-size:clamp(40px,7vw,80px);font-weight:600;letter-spacing:-.035em;line-height:1.02;color:#fff}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0 auto 30px;max-width:420px;color:var(--psoft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;background:var(--grad);color:#fff;text-decoration:none;font-weight:600;box-shadow:0 8px 26px rgba(30,120,255,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:hover{transform:translateY(-1px)}
+:focus-visible{outline:3px solid #16C8FF;outline-offset:3px}
+</style>
 </head>
 <body>
-<main id="contenu" style="min-height:100vh;display:flex;align-items:center">
-  <div class="page-hero" style="width:100%;border-bottom:0">
-    <div class="ctr">
-      <div class="lbl">Erreur 404</div>
-      <h1>Page <em>introuvable.</em></h1>
-      <p>Cette page n'existe pas ou a été déplacée.</p>
-      <div style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem">
-        <a class="btn-p" href="/">Retour à l'accueil</a>
-        <a class="btn-s" href="/projects.html">Voir les projets</a>
-      </div>
-    </div>
+<main>
+  <div>
+    <span class="eyebrow">Erreur 404</span>
+    <h1>Page <em>introuvable.</em></h1>
+    <p>Cette page n'existe pas ou a été déplacée.</p>
+    <a class="btn" href="/">Retour à l'accueil</a>
   </div>
 </main>
 </body>

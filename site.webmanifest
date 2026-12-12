@@ -1,13 +1,21 @@
 {
-  "name": "Elies.dev — Portfolio",
+  "name": "Elies.dev — Sites web pour commerces",
   "short_name": "Elies.dev",
   "lang": "fr",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#05091a",
-  "theme_color": "#05091a",
+  "background_color": "#EEF1F8",
+  "theme_color": "#060B1A",
   "icons": [
-    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
