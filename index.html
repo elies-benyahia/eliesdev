@@ -974,6 +974,7 @@ dialog#dlg.wide{max-width:min(1280px,97vw)}
         <select id="type"><option>Un premier site</option><option>Refaire mon site</option><option>Ma fiche Google</option><option>Réservation ou commande en ligne</option><option>Je ne sais pas encore</option></select>
       </label>
       <label>Message<textarea id="msg" placeholder="Quand puis-je passer vous voir ?"></textarea></label>
+      <div id="ts" data-noi18n></div>
       <button class="btn" type="submit" id="send">Envoyer mon message</button>
       <p id="err" role="alert" style="margin:0;color:#B3261E;font-size:15px"></p>
       <p id="ok" role="status" hidden><strong>Message envoyé, merci !</strong> Je vous réponds aujourd’hui.</p>
@@ -1034,24 +1035,53 @@ dialog#dlg.wide{max-width:min(1280px,97vw)}
   const f = document.getElementById('f'), out = document.getElementById('out'), txt = document.getElementById('txt'), err = document.getElementById('err');
   const val = id => document.getElementById(id).value.trim();
   const sendBtn = document.getElementById('send'), okMsg = document.getElementById('ok');
+
+  // Anti-spam Cloudflare Turnstile : actif dès que la clé du site est renseignée ici
+  const TS_KEY = '';
+  let tsId = null, tsToken = '';
+  const tsLoad = () => {
+    if (!TS_KEY || window.__tsLoaded) return; window.__tsLoaded = true;
+    window.__tsReady = () => {
+      tsId = turnstile.render('#ts', {
+        sitekey: TS_KEY, appearance: 'interaction-only', action: 'contact',
+        language: document.documentElement.lang === 'en' ? 'en' : 'fr',
+        callback: t => { tsToken = t; }, 'expired-callback': () => { tsToken = ''; }, 'error-callback': () => { tsToken = ''; }
+      });
+    };
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsReady'; s.async = true;
+    document.head.appendChild(s);
+  };
+  if (TS_KEY) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); tsLoad(); } }, { rootMargin: '600px' });
+      io.observe(f);
+    } else tsLoad();
+    f.addEventListener('focusin', tsLoad, { once: true });
+  }
+
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const en = document.documentElement.lang === 'en';
     if (!val('nom')) { err.textContent = en ? 'Enter your name so I know who’s getting in touch.' : 'Indiquez votre nom pour que je sache qui me contacte.'; document.getElementById('nom').focus(); return; }
     if (!val('mail') && !val('tel')) { err.textContent = en ? 'Leave an email or a phone number so I can reply.' : 'Laissez un e-mail ou un téléphone pour que je puisse vous répondre.'; document.getElementById('mail').focus(); return; }
     if (val('mail') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('mail'))) { err.textContent = en ? 'This email address doesn’t look valid.' : 'Cette adresse e-mail ne semble pas valide.'; document.getElementById('mail').focus(); return; }
+    if (TS_KEY && !tsToken) { tsLoad(); err.textContent = en ? 'Just a second, checking you’re not a robot… then press Send again.' : 'Une seconde, vérification anti-robot… puis appuyez à nouveau sur Envoyer.'; return; }
     err.textContent = '';
-    const ty = document.getElementById('type'), need = ty.options[ty.selectedIndex] ? ty.options[ty.selectedIndex].text : val('type');
+    const ty =document.getElementById('type'), need = ty.options[ty.selectedIndex] ? ty.options[ty.selectedIndex].text : val('type');
     txt.textContent = 'Bonjour Elies,\n\nJe suis ' + val('nom') + (val('com') ? ', de ' + val('com') : '') + '.\nBesoin : ' + val('type') + '.\n' + (val('msg') ? '\n' + val('msg') + '\n' : '') + (val('tel') ? '\nMon numéro : ' + val('tel') : '') + (val('mail') ? '\nMon e-mail : ' + val('mail') : '');
     document.getElementById('mailto').href = 'mailto:contact@eliesdev.fr?subject=' + encodeURIComponent('Contact depuis eliesdev.fr : ' + val('nom')) + '&body=' + encodeURIComponent(txt.textContent);
     sendBtn.disabled = true; const label = sendBtn.textContent; sendBtn.textContent = en ? 'Sending…' : 'Envoi…';
     try {
-      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nom: val('nom'), tel: val('tel'), mail: val('mail'), com: val('com'), type: val('type'), msg: val('msg'), website: val('website'), lang: en ? 'en' : 'fr' }) });
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nom: val('nom'), tel: val('tel'), mail: val('mail'), com: val('com'), type: val('type'), msg: val('msg'), website: val('website'), lang: en ? 'en' : 'fr', ts: tsToken }) });
       if (!r.ok) throw new Error(r.status);
       okMsg.hidden = false; out.style.display = 'none'; f.reset();
     } catch (x) {
       out.style.display = 'block';
-    } finally { sendBtn.disabled = false; sendBtn.textContent = label; }
+    } finally {
+      sendBtn.disabled = false; sendBtn.textContent = label;
+      if (tsId !== null && window.turnstile) { tsToken = ''; turnstile.reset(tsId); }
+    }
   });
   document.getElementById('copy').addEventListener('click', async e => {
     try { await navigator.clipboard.writeText(txt.textContent); e.target.textContent = 'Message copié'; }

@@ -1,5 +1,5 @@
 // Formulaire de contact : envoie le message sur contact@eliesdev.fr (SMTP OVH).
-// Variables à définir dans Vercel : SMTP_PASS (obligatoire), SMTP_USER, SMTP_HOST (facultatives).
+// Variables à définir dans Vercel : SMTP_PASS (obligatoire), SMTP_USER, SMTP_HOST, TURNSTILE_SECRET (facultatives).
 const nodemailer = require('nodemailer');
 
 const hits = new Map(); // limite simple : 5 envois / 10 min / adresse IP (par instance)
@@ -22,6 +22,25 @@ module.exports = async (req, res) => {
   if (b.website) return res.status(200).json({ ok: true });
 
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'local';
+
+  // anti-robot Cloudflare Turnstile : vérifié seulement si TURNSTILE_SECRET est défini dans Vercel
+  if (process.env.TURNSTILE_SECRET) {
+    const token = String(b.ts || '').slice(0, 2048);
+    if (!token) return res.status(403).json({ ok: false, error: 'captcha' });
+    try {
+      const v = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ secret: process.env.TURNSTILE_SECRET, response: token, remoteip: ip })
+      }).then(r => r.json());
+      if (!v.success || (v.hostname && !/(^|\.)eliesdev\.fr$/.test(v.hostname))) {
+        return res.status(403).json({ ok: false, error: 'captcha' });
+      }
+    } catch (e) {
+      console.error('contact: vérification Turnstile impossible');
+      return res.status(502).json({ ok: false, error: 'captcha_check' });
+    }
+  }
   const now = Date.now();
   if (hits.size > 500) for (const [k, v] of hits) if (!v.some(t => now - t < 600000)) hits.delete(k);
   const list = (hits.get(ip) || []).filter(t => now - t < 600000);
