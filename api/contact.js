@@ -3,19 +3,28 @@
 const nodemailer = require('nodemailer');
 
 const hits = new Map(); // limite simple : 5 envois / 10 min / adresse IP (par instance)
-const clean = (v, n) => String(v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, n);
+const ALLOWED = new Set(['https://eliesdev.fr', 'https://www.eliesdev.fr']);
+const clean =(v, n) => String(v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, n);
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ ok: false }); }
 
-  let b = req.body || {};
-  if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
+  // n'accepte que les envois venant du site lui-même, en JSON
+  const origin = String(req.headers.origin || '');
+  if (origin && !ALLOWED.has(origin)) return res.status(403).json({ ok: false, error: 'origin' });
+  if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
+    return res.status(415).json({ ok: false, error: 'json_only' });
+  }
+
+  const b = (req.body && typeof req.body === 'object') ? req.body : {};
 
   // champ piège invisible : les robots le remplissent, pas les humains
   if (b.website) return res.status(200).json({ ok: true });
 
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'local';
-  const now = Date.now(), list = (hits.get(ip) || []).filter(t => now - t < 600000);
+  const now = Date.now();
+  if (hits.size > 500) for (const [k, v] of hits) if (!v.some(t => now - t < 600000)) hits.delete(k);
+  const list = (hits.get(ip) || []).filter(t => now - t < 600000);
   if (list.length >= 5) return res.status(429).json({ ok: false, error: 'too_many' });
   list.push(now); hits.set(ip, list);
 
