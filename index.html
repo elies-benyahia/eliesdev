@@ -934,7 +934,8 @@ html{-webkit-tap-highlight-color:transparent}
 .s .go{min-height:40px}.s .heart{width:40px;height:40px}
 .s .tab,.s .occ button,.s .giftb button,.s .privb button{min-height:40px}
 .v-piz .add,.v-piz .bar .mark,.s.v-piz .dnav .cta{color:#2A1512!important}
-.v-plo .act.main,.v-plo .book,.s.v-plo .dnav .cta,.v-plo .sx-btn{color:#1b1206!important}
+.v-plo .act.main,.v-plo .book,.s.v-plo .dnav .cta{color:#1b1206!important}
+.s .live{white-space:nowrap}
 .s .dpe{color:#111}
 .skip{position:fixed;left:12px;top:-80px;z-index:50;padding:14px 18px;border-radius:12px;background:#fff;color:#060B1A;font-weight:600}.skip:focus{top:12px}
 @media (prefers-reduced-motion:reduce){.btn:active,.open:active,.s button:active,.sx-wrap button:active{transform:none}}
@@ -1337,8 +1338,8 @@ const status = d => {
   const later = d.H[k].find(r => r[0] > h); if (later) return [0, `Fermé, ouvre à ${hm(later[0])}`];
   for (let i = 1; i < 8; i++) { const r = d.H[(k + i) % 7][0]; if (r) return [0, `Fermé, ouvre ${i === 1 ? 'demain' : LG[(k + i) % 7]} à ${hm(r[0])}`]; }
 };
-/* les prochains jours ouverts, à partir de demain */
-const nextDays = (d, n) => { const o = []; for (let i = 1; o.length < n; i++) { const x = plus(i), k = wd(x); if (d.H[k].length) o.push({ k, n: x.getDate(), s: SH[k], l: LG[k] + ' ' + x.getDate() }); } return o; };
+/* les prochains jours ouverts, à partir de demain (dès aujourd'hui pour une table de restaurant) */
+const nextDays = (d, n) => { const o = []; const h = NOW().getHours() + NOW().getMinutes() / 60; for (let i = d.type === 'resa' && (d.H[wd(NOW())].slice(-1)[0] || [0, 0])[1] > h + 1.5 ? 0 : 1; o.length < n; i++) { const x = plus(i), k = wd(x); if (d.H[k].length) o.push({ k, now: !i, n: x.getDate(), s: SH[k], l: LG[k] + ' ' + x.getDate() }); } return o; };
 const cap1 = x => x[0].toUpperCase() + x.slice(1);
 const isOpen = (d, k, t) => { const [a, b] = t.split(':'), h = +a + b / 60; return d.H[k].some(r => h >= r[0] && h < r[1]); };
 const live = d => { const x = status(d); return `<span class="live${x[0] ? '' : ' shut'}"><i></i>${x[1]}</span>`; };
@@ -1645,8 +1646,9 @@ function wire(root, d, scr, vp) {
   const resFull = (day, svc) => svc === 'Soir' ? [(day * 2 + 2) % 6, (day + 4) % 6] : [(day + 1) % 6];
   const paintRes = () => {
     const box = root.querySelector('.rtimes'); if (!box) return;
-    const rk = nextDays(d, 7)[R.day].k; if (R.svc === 'Soir' && d.H[rk].length < 2) R.svc = 'Midi';
-    const full = resFull(R.day, R.svc);
+    const rd = nextDays(d, 7)[R.day], rk = rd.k; if (R.svc === 'Soir' && d.H[rk].length < 2) R.svc = 'Midi';
+    const nowT = NOW().getHours() * 60 + NOW().getMinutes(), late = t => rd.now && t.split(':')[0] * 60 + +t.split(':')[1] < nowT + 15;
+    const full = resFull(R.day, R.svc).concat(resTimes[R.svc].map((t, i) => late(t) ? i : -1));
     box.innerHTML = resTimes[R.svc].map((t, i) => `<button class="slot${full.includes(i) ? ' off' : ''}${R.time === t ? ' on' : ''}" data-rt="${t}">${t}</button>`).join('');
     root.querySelector('.rn b').textContent = R.n + (R.n > 1 ? ' personnes' : ' personne');
     root.querySelectorAll('[data-rd]').forEach(x => x.classList.toggle('on', +x.dataset.rd === R.day));
@@ -1664,7 +1666,7 @@ function wire(root, d, scr, vp) {
       if (!/^\S+@\S+\.\S+$/.test(b.querySelector('#e').value)) { const e = b.querySelector('.sx-err'); b.querySelector('#e').classList.add('bad'); e.hidden = false; e.textContent = 'Cette adresse e-mail ne semble pas valide.'; return; }
       const name = b.querySelector('#n').value.trim(), when = `${resDays[R.day].toLowerCase()} à ${R.time}`;
       R.time = null; paintRes();
-      done('Table réservée', `Merci ${esc(name)}, une table pour <b>${R.n}</b> vous attend ${when}.<br>Référence ${ref(d)}. Un SMS de rappel vous sera envoyé la veille.`, '<button class="sx-btn ghost" data-cal>Ajouter à mon calendrier</button>');
+      done('Table réservée', `Merci ${esc(name)}, une table pour <b>${R.n}</b> vous attend ${when}.<br>Référence ${ref(d)}. ${nextDays(d, 7)[R.day].now ? 'Un SMS vous le rappelle une heure avant.' : 'Un SMS de rappel vous sera envoyé la veille.'}`, '<button class="sx-btn ghost" data-cal>Ajouter à mon calendrier</button>');
     };
   });
   const privat = () => sheet('Privatiser la salle', `<div class="sx-pic">${im('res-salle', 'La salle')}</div><p class="sx-small">Jusqu’à 40 personnes assises, menu sur mesure.</p>${field('n', 'Nom')}${field('p', 'Téléphone', 'tel', '06 ...')}${field('g', 'Nombre d’invités', 'number', 'Ex. 25')}<p class="sx-err" hidden></p><button class="sx-btn" data-ok>Demander un devis</button>`, b => {
@@ -1965,6 +1967,7 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     [/^(\d+) articles?$/, n => `${n} item${n === '1' ? '' : 's'}`],
     [/^Référence ([\w-]+)\.$/, r => `Reference ${r}.`],
     [/^Référence ([\w-]+)\. Un SMS de rappel vous sera envoyé la veille\.$/, r => `Reference ${r}. You’ll get a reminder text the day before.`],
+    [/^Référence ([\w-]+)\. Un SMS vous le rappelle une heure avant\.$/, r => `Reference ${r}. You’ll get a reminder text an hour before.`],
     [/^Prendre rendez-vous à ([\d:]+), (.+)$/, (h, x) => `Book at ${h}, ${t(x)}`],
     [/^Réserver ma leçon à ([\d:]+), (.+)$/, (h, x) => `Book my lesson at ${h}, ${t(x)}`],
     [/^Réserver à ([\d:]+), (.+)$/, (h, x) => `Book at ${h}, ${t(x)}`],
