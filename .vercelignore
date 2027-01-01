@@ -2,3 +2,5 @@ _archive
 _v2-claude
 *.md
 node_modules
+
+outils

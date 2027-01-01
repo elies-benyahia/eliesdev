@@ -2,8 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://eliesdev.fr/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://eliesdev.fr/site-internet-restaurant</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://eliesdev.fr/site-internet-coiffeur</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://eliesdev.fr/site-internet-boulangerie</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://eliesdev.fr/site-internet-artisan</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://eliesdev.fr/site-internet-fleuriste</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>
